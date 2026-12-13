@@ -291,6 +291,7 @@ h1 { font-size: clamp(30px, 7vw, 46px); line-height: 1.05; margin: 28px 0 10px; 
   font: inherit; color: var(--ink); text-align: left; }
 .segkopf:hover { border-color: var(--muted); }
 .segkopf.aus, .segkopf.aus:hover { opacity: .45; cursor: default; border-color: var(--line); background: transparent; }
+.segkopf.aus > span { visibility: hidden; }
 .segkopf:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .segkopf-lab { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .segkopf-name { flex: 1; font-weight: 700; font-size: 15px; }
@@ -3588,7 +3589,7 @@ function App() {
   const seg = h("div", { className: "segwrap" },
     h("div", { className: "segzeile" },
       // Im Trainer gilt keine Liste: Der Kopf ist ausgegraut und nicht anklickbar.
-      h("button", { className: "segkopf" + (M.trainer ? " aus" : ""), disabled: !!M.trainer,
+      h("button", { className: "segkopf" + (M.trainer ? " aus" : ""), disabled: !!M.trainer, "aria-hidden": M.trainer ? "true" : undefined,
           "aria-expanded": navOffen && !M.trainer, "aria-controls": "tabliste", onClick: () => setNavOffen(o => !o) },
         h("span", { className: "segkopf-lab" }, "Liste"),
         h("span", { className: "segkopf-name" }, M.trainer || M.anleitung ? MODES[letzteListe.current].tab : M.tab),
