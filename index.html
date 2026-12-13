@@ -72,6 +72,9 @@ h1 { font-size: clamp(30px, 7vw, 46px); line-height: 1.05; margin: 28px 0 10px; 
 .key { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
 .key h3 { margin: 0 0 6px; font-size: 19px; }
 .key p { margin: 0 0 10px; color: var(--muted); font-size: 15.5px; }
+.keys.anleitung { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+.keys.anleitung .key p.rule { color: var(--ink); margin: 0 0 8px; line-height: 1.5; }
+.keys.anleitung .key p.rule:last-child { margin-bottom: 0; }
 .pairs { display: flex; flex-direction: column; gap: 6px; }
 .pair { display: flex; align-items: center; gap: 8px; font-size: 15.5px; flex-wrap: wrap; }
 .pair .arrow { color: var(--muted); }
@@ -1714,6 +1717,10 @@ const MODES = {
     lead: "Statt das abstrakte Wort zu nennen, fragst du nach etwas Fassbarem. Drei Umschreibungen pro Bedürfnis, als Vermutung formuliert.",
     keys: []
   },
+  anleitung: {
+    tab: "Anleitung", reihe: 20, breit: true, title: "Anleitung", anleitung: true, groups: [], keys: [], unit: ["Abschnitt", "Abschnitte"], ph: "",
+    lead: "Alles Wichtige auf einer Seite: was in den Listen steckt, wie der Trainer plant und wo dein Lernstand liegt."
+  },
   trainer: {
     tab: "Trainer", title: "Lernkarten-Trainer", trainer: true, groups: [], keys: [], unit: ["Karte", "Karten"], ph: "",
     lead: "Hier übst du die Wörter mit Lernkarten. Kurze Runden statt Dauerlesen: Jede Karte, die sass, kommt später wieder; jede, die nicht sass, bald."
@@ -2314,6 +2321,67 @@ function beschreibungWahl(card) {
   const out = shuffle(ds.concat([eigen]));
   out.wer = wer;
   return out;
+}
+
+// ---------- Anleitung ----------
+// Kurz und dicht. Zahlen (Tage, Rundenlängen, Schwellen) stammen aus den Einstellungen
+// oben, damit der Text stimmt, wenn sich eine Einstellung ändert. Nur, was alle
+// Fassungen haben; der Abschnitt Lernstand passt sich an, wenn Claude speichert.
+function anleitungAbschnitte(mitClaude) {
+  const kern = [...NEG, ...POS, ...NEEDS].reduce((n, g) => n + g.items.filter(i => i.core).length, 0);
+  const alle = [...NEG, ...POS, ...NEEDS].reduce((n, g) => n + g.items.length, 0);
+  const tage = Object.keys(IVL).map(k => IVL[k]).join(" / ");
+  const lernstand = mitClaude ? [
+    ["Wo er liegt.", "Hier in Claude bei deinem Claude-Konto, auf jedem Gerät, auf dem du die Seite in Claude öffnest. Du musst nichts tun."],
+    ["Ausserhalb von Claude", "(etwa in der Fassung auf GitHub) liegt er nur im jeweiligen Browser; dort sichert und lädt man ihn im Trainer unter «Lernstand übertragen»."],
+    ["Mehrere Personen.", "Jedes Profil unter «Lernende» hat seinen eigenen Stand."],
+    ["Neue Versionen", "der Seite behalten den Lernstand."]
+  ] : [
+    ["Wo er liegt.", "Nur in diesem Browser auf diesem Gerät, gespeichert nach jeder bewerteten Karte. Kein Konto, kein Server."],
+    ["Was ihn löscht.", "Privates Fenster schliessen · Browserdaten löschen · Safari auf iPhone und iPad nach rund 7 Tagen ohne Besuch."],
+    ["iPhone und iPad.", "Vor dem ersten Üben: «Teilen» → «Zum Home-Bildschirm», dann nur noch über das neue Symbol öffnen. "
+      + "Dort bleibt der Lernstand. Die App hat einen eigenen Speicher: Schon in Safari Geübtes nimmst du mit Sichern und Laden mit."],
+    ["Sichern und laden.", "Im Trainer unter «Lernstand übertragen»: «Lernstand sichern» erzeugt eine kleine Datei, auf dem anderen Gerät "
+      + "«Lernstand laden». Zusammengeführt wird Karte für Karte, der neuere Stand gewinnt. Beliebig oft, in beide Richtungen."],
+    ["Erinnerung.", "Ab " + ERINNERN_AB + " angefangenen Karten schlägt der Trainer nach einer Runde alle " + ERINNERN_TAGE
+      + " Tage eine Sicherung vor. «Später» verschiebt um " + SPAETER_TAGE + " Tage."],
+    ["Dauerhaft.", "Nach der ersten Runde bittet die Seite den Browser, den Lernstand nicht von sich aus zu löschen."],
+    ["Mehrere Personen.", "Unter «Lernende» hat jedes Profil seinen eigenen Stand. Eine Sicherungsdatei enthält nur das gewählte."],
+    ["Neue Versionen", "der Seite behalten den Lernstand."]
+  ];
+  return [
+    { t: "Was es ist", p: [
+      ["Nachschlagen.", "Gefühle (erfüllt und unerfüllt) und Bedürfnisse mit Beschreibung, geordnet nach Bereich und Topf."],
+      ["Unterscheiden.", "Ähnliche Wörter sind gegeneinander abgegrenzt: durch die Beschreibung, eine Abgrenzungsfrage und das Gegenstück."],
+      ["Üben.", "Der Trainer fragt die Wörter in kurzen Runden ab und plant selbst, wann eine Karte wiederkommt."]] },
+    { t: "Listen lesen", p: [
+      ["Bereich → Topf → Wort.", "Oben die Liste wählen («wechseln»). Die Topf-Übersicht darunter springt direkt zu einem Topf. Töpfe sind zugeklappt, «Alle aufklappen» öffnet alle."],
+      ["Farbe = Stärke.", "In Töpfen mit Leiter wird das Feld nach rechts dunkler, von leicht nach stark. Gestrichelt auf eigener Zeile: Wörter ohne Abstufung, die sich in der Art unterscheiden."],
+      ["Wort antippen", "zeigt die Beschreibung, dazu «Abgrenzen von» (die nächsten Verwechslungen), das Gegenstück und «Abgrenzungsfrage zeigen»."],
+      ["Wo stehe ich?", "Unter jedem aufgeklappten Topf: Fragen, die zwei ähnliche Wörter trennen. Die Antwort zeigt das passende Wort."],
+      ["Suche", "findet Wörter, Beschreibungen und Umschreibungen und zeigt, wie viele Treffer andere Listen haben."],
+      ["Üben: an", "verdeckt die Töpfe, Antippen deckt auf. So fragst du dich ohne Trainer selbst ab."]] },
+    { t: "Bedürfnisse umschreiben", p: [
+      ["Drei Fragen pro Bedürfnis,", "die danach fragen, ohne das Wort zu nennen. So klingt ein Bedürfnis im Gespräch."],
+      ["Im Trainer", "beide Richtungen: «Umschreiben» geht von den Fragen zum Bedürfnis, «Frage wählen» vom Bedürfnis zur passenden Frage."]] },
+    { t: "Trainer", p: [
+      ["Runde.", "«Session starten» stellt " + DEF_SESSION + " Karten zusammen (einstellbar: " + SESSIONS.join(", ") + "): zuerst Fälliges, dann höchstens "
+        + neuProRunde(DEF_SESSION) + " neue. Bei «Immer " + DEF_SESSION + " Karten» wird mit wackeligen, weiteren neuen und vorgezogenen Karten aufgefüllt."],
+      ["Bewerten.", "«Nochmal»: zurück in Fach 1, in der Runde bis zu " + RETRY[0].max + "× wieder. «Mit Mühe»: Fach bleibt, morgen wieder. "
+        + "«Sass»: ein Fach weiter, aber nur, wenn die Karte fällig war. Vorgezogenes ist Übung und ändert den Plan nicht."],
+      ["Fach = wann.", "Fach 1 bis " + MAXBOX + ", nächster Termin nach " + tage + " Tagen."],
+      ["Stufe = wie schwer.", "Jedes «Sass» an einem Fälligkeitstag hebt die Stufe: " + STUFEN.map(x => x[0]).join(" → ")
+        + ". Ein Patzer senkt sie nur um eine. Die beiden obersten wechseln sich ab. Die Stufe steht auf der Karte."],
+      ["Wackelig", "heisst: an mindestens " + WACKEL + " Tagen «Nochmal» und noch unter Fach " + WACKEL_FREI + ". Eigener Knopf «Nur Wackelkandidaten»."],
+      ["Einstellungen.", "Kartentypen einzeln zuschalten, «Kernwortschatz» (" + kern + " von " + alle + " Wörtern) oder «Alles», Rundenlänge. "
+        + "Die Methode im Detail: im Trainer unter «Wie übe ich sinnvoll?»."],
+      ["Lernende.", "Mehrere Personen am selben Gerät: im Trainer unter «Lernende» je ein Profil."]] },
+    { t: "Lernstand", p: lernstand },
+    { t: "Datenschutz", p: mitClaude ? [
+      ["Lernstand", "bei deinem Claude-Konto. Kein Tracking, keine Analyse."]] : [
+      ["Alles bleibt auf deinem Gerät:", "Lernstand und Antworten. Kein Tracking, keine Analyse."],
+      ["Schriften", "kommen von Google Fonts; dabei sieht Google deine IP-Adresse. Ohne Internet nimmt die Seite die Systemschrift."]] }
+  ];
 }
 
 function Trainer({ profile, save, bar, transfer, synced, mehrere, onFokus, hinweisStart, hinweisEnde, onRundeEnde }) {
@@ -3528,6 +3596,18 @@ function App() {
     Object.entries(MODES).filter(([, v]) => !v.trainer).sort((a, b) => a[1].reihe - b[1].reihe)
       .map(([k, v]) => h("button", { key: k, className: v.breit ? "breit" : null, "aria-pressed": mode === k,
       onClick: () => { switchMode(k); if (schmal()) setNavOffen(false); } }, v.tab))));
+
+  if (M.anleitung) {
+    const mitClaude = !!(window.claude && window.claude.use);
+    return h("div", { className: "wrap" },
+      h("h1", null, M.title),
+      h("p", { className: "lead" }, M.lead),
+      h("div", { className: "bar" }, seg),
+      h("div", { className: "keys anleitung" }, anleitungAbschnitte(mitClaude).map(a =>
+        h("section", { className: "key", key: a.t },
+          h("h3", null, a.t),
+          a.p.map(([b, t], k) => h("p", { className: "rule", key: k }, h("b", null, b), " ", t))))));
+  }
 
   if (M.trainer) return h("div", { className: "wrap" },
     // Läuft eine Runde, bleibt nur die Übung. Die Plätze bleiben als false stehen,
