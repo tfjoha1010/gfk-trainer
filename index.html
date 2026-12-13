@@ -151,6 +151,7 @@ h1 { font-size: clamp(30px, 7vw, 46px); line-height: 1.05; margin: 28px 0 10px; 
 
 .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 3px; margin-bottom: 8px; }
 .seg button.breit { grid-column: 1 / -1; }
+.seg.infobereich { grid-template-columns: minmax(0, 1fr); }
 .seg button { font: inherit; font-size: 13px; line-height: 1.2; border: 0; background: transparent; color: var(--muted); padding: 8px 10px; border-radius: 9px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
 .seg button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -1718,7 +1719,7 @@ const MODES = {
     keys: []
   },
   anleitung: {
-    tab: "Anleitung", reihe: 20, breit: true, title: "Anleitung", anleitung: true, groups: [], keys: [], unit: ["Abschnitt", "Abschnitte"], ph: "",
+    tab: "Info", reihe: 20, title: "Info", anleitung: true, groups: [], keys: [], unit: ["Abschnitt", "Abschnitte"], ph: "",
     lead: "Alles Wichtige auf einer Seite: was in den Listen steckt, wie der Trainer plant und wo dein Lernstand liegt."
   },
   trainer: {
@@ -3582,18 +3583,22 @@ function App() {
   // Die Tab-Leiste lässt sich einklappen; eingeklappt bleibt eine Zeile mit dem aktuellen Tab.
   // Auf dem Telefon klappt sie nach der Wahl eines Tabs wieder zu.
   // Der Trainer steht immer sichtbar neben dem Listenkopf; im Trainer führt derselbe Knopf zurück zur letzten Liste.
-  if (!M.trainer) letzteListe.current = mode;
+  if (!M.trainer && !M.anleitung) letzteListe.current = mode;
   const seg = h("div", { className: "segwrap" },
     h("div", { className: "segzeile" },
       h("button", { className: "segkopf", "aria-expanded": navOffen, "aria-controls": "tabliste", onClick: () => setNavOffen(o => !o) },
         h("span", { className: "segkopf-lab" }, "Liste"),
-        h("span", { className: "segkopf-name" }, M.trainer ? MODES[letzteListe.current].tab : M.tab),
+        h("span", { className: "segkopf-name" }, M.trainer || M.anleitung ? MODES[letzteListe.current].tab : M.tab),
         h("span", { className: "segkopf-pfeil", "aria-hidden": "true" }, navOffen ? "▴ zuklappen" : "▾ wechseln")),
       h("button", { className: "trainknopf" + (M.trainer ? " zurueck" : ""),
         onClick: () => { switchMode(M.trainer ? letzteListe.current : "trainer"); if (schmal()) setNavOffen(false); } },
         M.trainer ? "Zur Liste" : h(React.Fragment, null, h("span", { className: "seg-ico", "aria-hidden": "true" }, "▶"), " Trainer"))),
+    // Die Info steht in einem eigenen Feld, getrennt von den Listen, und klappt mit ihnen zu.
+    navOffen && h("div", { className: "seg infobereich", role: "group", "aria-label": "Info" },
+      h("button", { "aria-pressed": mode === "anleitung",
+        onClick: () => { switchMode("anleitung"); if (schmal()) setNavOffen(false); } }, "Info")),
     navOffen && h("div", { className: "seg", id: "tabliste", role: "group", "aria-label": "Liste wählen" },
-    Object.entries(MODES).filter(([, v]) => !v.trainer).sort((a, b) => a[1].reihe - b[1].reihe)
+    Object.entries(MODES).filter(([, v]) => !v.trainer && !v.anleitung).sort((a, b) => a[1].reihe - b[1].reihe)
       .map(([k, v]) => h("button", { key: k, className: v.breit ? "breit" : null, "aria-pressed": mode === k,
       onClick: () => { switchMode(k); if (schmal()) setNavOffen(false); } }, v.tab))));
 

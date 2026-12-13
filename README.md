@@ -10,7 +10,7 @@ Du brauchst kein Konto und musst nichts installieren. Der Trainer läuft im Brow
 
 ## Die Themen
 
-Vier Listen, eine Anleitung und der Trainer. Die drei Wortlisten sind dreistufig geordnet: **Bereich → Topf → Wort**.
+Vier Listen, eine Info-Seite und der Trainer. Die drei Wortlisten sind dreistufig geordnet: **Bereich → Topf → Wort**.
 
 | Tab | Umfang | Worum es geht |
 |---|---|---|
@@ -18,7 +18,7 @@ Vier Listen, eine Anleitung und der Trainer. Die drei Wortlisten sind dreistufig
 | Gefühle erfüllt | 75 Wörter, 13 Töpfe, 5 Bereiche | Was ich fühle, wenn eines erfüllt ist |
 | Bedürfnisse | 96 Wörter, 17 Töpfe, 5 Bereiche | Das, worum es unter dem Gefühl geht |
 | Bedürfnisse umschreiben | 288 Fragen zu 96 Bedürfnissen | Nach einem Bedürfnis fragen, ohne das Wort zu benutzen |
-| Anleitung | 6 kurze Abschnitte | Wie Listen, Trainer und Speichern funktionieren, auf einer Seite |
+| Info | 6 kurze Abschnitte | Wie Listen, Trainer und Speichern funktionieren, auf einer Seite; eigenes Feld direkt unter der Listenwahl |
 | ▶ Trainer | 6 Decks | Lernkarten mit Spaced Repetition. Der Knopf steht immer oben rechts; im Trainer führt «Zur Liste» zurück. |
 
 Die Bereiche der unerfüllten Gefühle heissen: *Anders als es sollte, Etwas Schlimmes, Zu viel, Etwas fehlt, Nicht im Reinen*. Bei den erfüllten: *Es hebt mich, Wohl in mir, Nach vorne, Ganz da, Gehalten und erreicht*. Bei den Bedürfnissen: *Boden unter den Füssen, Beziehung, Selbst, Wozu ich da bin, Lebensqualität*.
