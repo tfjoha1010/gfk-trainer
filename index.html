@@ -102,6 +102,11 @@ h1 { font-size: clamp(30px, 7vw, 46px); line-height: 1.05; margin: 28px 0 10px; 
 .chip.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--a); }
 .sep { color: var(--muted); font-size: 13.5px; padding: 0 4px; }
 .ramp.folgezeile { margin: 2px 0 10px; }
+.stufenblock { margin: 16px 0 6px; display: grid; gap: 10px; }
+.stufenzeile { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 6px; align-items: start; }
+.stufenzeile .sep { padding: 7px 4px 0; }
+.stufenwoerter { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 420px) { .stufenzeile { grid-template-columns: minmax(0, 1fr); gap: 4px; } .stufenzeile .sep { padding: 0 4px; } }
 .axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 13.5px; margin-bottom: 8px; }
 .axis .line { flex: 1; height: 2px; margin: 0 10px; align-self: center;
   background: linear-gradient(90deg, color-mix(in oklab, var(--a) 15%, var(--surface)), var(--a)); border-radius: 2px; }
@@ -3594,9 +3599,10 @@ function App() {
 
           !covered && !query && h("div", null,
             g.stages
-              ? h("div", { className: "ramp" }, g.stages.flatMap(st => [
-                  h("span", { key: "s-" + st, className: "sep" }, st + ":"),
-                  ...core.filter(i => i.stage === st).map(i => chipFor(g, i))]))
+              ? h("div", { className: "stufenblock" }, g.stages.map(st =>
+                  h("div", { key: "s-" + st, className: "stufenzeile" },
+                    h("span", { className: "sep" }, st + ":"),
+                    h("div", { className: "stufenwoerter" }, core.filter(i => i.stage === st).map(i => chipFor(g, i))))))
               : h("div", { className: "ramp" }, core.map(i => chipFor(g, i))),
             g.ladder && h("div", { className: "axis", "aria-hidden": "true" }, h("span", null, "leicht"), h("span", { className: "line" }), h("span", null, "stark")),
             !g.stages && extras.length > 0 && h("div", { className: "ramp folgezeile" },
