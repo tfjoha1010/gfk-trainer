@@ -17,7 +17,7 @@ Vier Listen und der Trainer. Die drei Wortlisten sind dreistufig geordnet: **Ber
 | Gefühle unerfüllt | 75 Wörter, 11 Töpfe, 5 Bereiche | Was ich fühle, wenn ein Bedürfnis nicht erfüllt ist |
 | Gefühle erfüllt | 75 Wörter, 13 Töpfe, 5 Bereiche | Was ich fühle, wenn eines erfüllt ist |
 | Bedürfnisse | 96 Wörter, 17 Töpfe, 5 Bereiche | Das, worum es unter dem Gefühl geht |
-| Umschreiben | 288 Fragen zu 96 Bedürfnissen | Nach einem Bedürfnis fragen, ohne das Wort zu benutzen |
+| Bedürfnisse umschreiben | 288 Fragen zu 96 Bedürfnissen | Nach einem Bedürfnis fragen, ohne das Wort zu benutzen |
 | ▶ Trainer | 6 Decks | Lernkarten mit Spaced Repetition. Der Knopf steht immer oben rechts; im Trainer führt «Zur Liste» zurück. |
 
 Die Bereiche der unerfüllten Gefühle heissen: *Anders als es sollte, Etwas Schlimmes, Zu viel, Etwas fehlt, Nicht im Reinen*. Bei den erfüllten: *Es hebt mich, Wohl in mir, Nach vorne, Ganz da, Gehalten und erreicht*. Bei den Bedürfnissen: *Boden unter den Füssen, Beziehung, Selbst, Wozu ich da bin, Lebensqualität*.
