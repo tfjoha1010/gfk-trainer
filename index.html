@@ -3591,7 +3591,7 @@ function App() {
         h("span", { className: "segkopf-name" }, M.trainer || M.anleitung ? MODES[letzteListe.current].tab : M.tab),
         h("span", { className: "segkopf-pfeil", "aria-hidden": "true" }, navOffen ? "▴ zuklappen" : "▾ wechseln")),
       h("button", { className: "trainknopf" + (M.trainer ? " zurueck" : ""),
-        onClick: () => { switchMode(M.trainer ? letzteListe.current : "trainer"); if (schmal()) setNavOffen(false); } },
+        onClick: () => { switchMode(M.trainer ? letzteListe.current : "trainer"); setNavOffen(false); } },
         M.trainer ? "Zur Liste" : h(React.Fragment, null, h("span", { className: "seg-ico", "aria-hidden": "true" }, "▶"), " Trainer"))),
     // Die Info steht in einem eigenen Feld, getrennt von den Listen, und klappt mit ihnen zu.
     navOffen && h("div", { className: "seg infobereich", role: "group", "aria-label": "Info" },
