@@ -54,13 +54,18 @@ h1 { font-size: clamp(30px, 7vw, 46px); line-height: 1.05; margin: 28px 0 10px; 
   border: 1px solid var(--line); background: var(--surface); color: var(--ink);
 }
 .search:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
-.nav { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 0 2px; }
 .nav::-webkit-scrollbar { display: none; }
 .nav button {
   flex: none; font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface);
   color: var(--ink); border-radius: 999px; padding: 5px 12px 5px 9px; cursor: pointer; display: flex; align-items: center; gap: 7px;
 }
 .nav .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--a); }
+@media (max-width: 600px) {
+  .nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .nav button { font-size: 13px; line-height: 1.25; padding: 6px 10px 6px 8px; border-radius: 12px; text-align: left; }
+  .nav .dot { flex: none; }
+}
 
 .keys { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 22px 0 8px; }
 @media (min-width: 640px) { .keys { grid-template-columns: 1fr 1fr; } }
@@ -96,6 +101,7 @@ h1 { font-size: clamp(30px, 7vw, 46px); line-height: 1.05; margin: 28px 0 10px; 
 .chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .chip.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--a); }
 .sep { color: var(--muted); font-size: 13.5px; padding: 0 4px; }
+.ramp.folgezeile { margin: 2px 0 10px; }
 .axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 13.5px; margin-bottom: 8px; }
 .axis .line { flex: 1; height: 2px; margin: 0 10px; align-self: center;
   background: linear-gradient(90deg, color-mix(in oklab, var(--a) 15%, var(--surface)), var(--a)); border-radius: 2px; }
@@ -3451,6 +3457,16 @@ function App() {
   }, [query, mode]);
 
   useEffect(() => {
+    const bar = document.querySelector(".bar");
+    if (!bar || !window.ResizeObserver) return;
+    const setze = () => { document.documentElement.style.scrollPaddingTop =
+      "calc(env(safe-area-inset-top, 0px) + " + (Math.round(bar.getBoundingClientRect().height) + 12) + "px)"; };
+    const ro = new ResizeObserver(setze);
+    ro.observe(bar); setze();
+    return () => { ro.disconnect(); document.documentElement.style.scrollPaddingTop = ""; };
+  }, [mode, fokus]);
+
+  useEffect(() => {
     if (!pending) return;
     const el = document.getElementById(pending);
     if (el) el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: /^[fe]-/.test(pending) ? "center" : "start" });
@@ -3532,11 +3548,11 @@ function App() {
           const all = M.groups.flatMap(g => g.items);
           jump(all[Math.floor(Math.random() * all.length)].w);
         } }, "Zufälliges " + M.unit[0]),
-        alleKnopf),
-      h("nav", { className: "nav", "aria-label": "Gruppen" },
-        groups.map(g => h("button", { key: g.id, style: style(g), className: "group-dot", onClick: () => toId("g-" + g.id) },
-          h("span", { className: "dot" }), g.name)))
+        alleKnopf)
     ),
+    h("nav", { className: "nav", "aria-label": "Gruppen" },
+      groups.map(g => h("button", { key: g.id, style: style(g), className: "group-dot", onClick: () => toId("g-" + g.id) },
+        h("span", { className: "dot" }), g.name))),
 
     !query && !(practice && !isU) && M.keys.length > 0 && h("div", { className: "keys" },
       M.keys.map(k => h("section", { className: "key", key: k.title },
@@ -3581,11 +3597,11 @@ function App() {
               ? h("div", { className: "ramp" }, g.stages.flatMap(st => [
                   h("span", { key: "s-" + st, className: "sep" }, st + ":"),
                   ...core.filter(i => i.stage === st).map(i => chipFor(g, i))]))
-              : h("div", { className: "ramp" },
-                  core.map(i => chipFor(g, i)),
-                  extras.length > 0 && h("span", { className: "sep" }, g.extraLabel || "Weitere:"),
-                  extras.map(i => h("button", { key: i.w, className: "chip folge" + (active === i.w ? " on" : ""), onClick: () => jump(i.w) }, i.w))),
+              : h("div", { className: "ramp" }, core.map(i => chipFor(g, i))),
             g.ladder && h("div", { className: "axis", "aria-hidden": "true" }, h("span", null, "leicht"), h("span", { className: "line" }), h("span", null, "stark")),
+            !g.stages && extras.length > 0 && h("div", { className: "ramp folgezeile" },
+              h("span", { className: "sep" }, g.extraLabel || "Weitere:"),
+              extras.map(i => h("button", { key: i.w, className: "chip folge" + (active === i.w ? " on" : ""), onClick: () => jump(i.w) }, i.w))),
             auf && g.note && h("p", { className: "note" }, g.note),
             auf && (SCHWELLEN_BY_G[g.id] || []).length > 0 && h("details", { className: "schwellen" },
               h("summary", null, "Wo stehe ich? ", h("span", { className: "cnt" }, (SCHWELLEN_BY_G[g.id] || []).length + " Fragen")),
