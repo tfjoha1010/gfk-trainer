@@ -10,14 +10,13 @@ Du brauchst kein Konto und musst nichts installieren. Der Trainer läuft im Brow
 
 ## Die Themen
 
-Sieben Listen und der Trainer. Die drei Wortlisten sind dreistufig geordnet: **Bereich → Topf → Wort**.
+Vier Listen und der Trainer. Die drei Wortlisten sind dreistufig geordnet: **Bereich → Topf → Wort**.
 
 | Tab | Umfang | Worum es geht |
 |---|---|---|
 | Gefühle unerfüllt | 75 Wörter, 11 Töpfe, 5 Bereiche | Was ich fühle, wenn ein Bedürfnis nicht erfüllt ist |
 | Gefühle erfüllt | 75 Wörter, 13 Töpfe, 5 Bereiche | Was ich fühle, wenn eines erfüllt ist |
 | Bedürfnisse | 96 Wörter, 17 Töpfe, 5 Bereiche | Das, worum es unter dem Gefühl geht |
-| EN unerfüllt / erfüllt / Bedürfnisse | 75 / 75 / 96 Einträge | Jedes Wort mit seiner englischen Übersetzung, in denselben Töpfen |
 | Umschreiben | 288 Fragen zu 96 Bedürfnissen | Nach einem Bedürfnis fragen, ohne das Wort zu benutzen |
 | ▶ Trainer | 6 Decks | Lernkarten mit Spaced Repetition. Der Knopf steht immer oben rechts; im Trainer führt «Zur Liste» zurück. |
 
@@ -29,7 +28,6 @@ Die Bereiche der unerfüllten Gefühle heissen: *Anders als es sollte, Etwas Sch
 - **Abgrenzungspartner.** 193 Wörter nennen das Wort, mit dem sie am ehesten verwechselt werden („Abgrenzen von“).
 - **Gegenstücke.** 20 erfüllte Gefühle nennen ihr Gegenstück unter den unerfüllten, etwa *leicht* und *schwer*.
 - **Abgrenzungsfragen.** 235 Fragen, die genau ein Paar trennen: „Könntest du jetzt noch sachlich antworten?" → „mit Mühe ja" heisst *aufgebracht*, „nein, es bricht heraus" heisst *wütend*. 207 davon trennen die Art, 28 die Stärke. Sie stehen in der Liste unter „Wo stehe ich?" bei der jeweiligen Gruppe, und bei jedem Wort mit Abgrenzungspartner lassen sie sich mit „Abgrenzungsfrage zeigen" einblenden.
-- **Englische Listen.** Jedes deutsche Wort hat genau eine englische Übersetzung, möglichst aus Marshall Rosenbergs Liste. Ein Klick auf das deutsche Wort zeigt seine Beschreibung.
 
 ## Wie der Trainer funktioniert
 
@@ -93,7 +91,9 @@ Damit er erhalten bleibt:
 - Lern immer **am selben Gerät im selben Browser**.
 - Nutze **kein privates oder Inkognito-Fenster**. Dort ist beim Schliessen alles weg.
 - Wenn du Browserdaten oder Cookies löschst, ist auch der Lernstand weg.
-- **iPhone:** Safari löscht den Stand nach etwa einer Woche ohne Besuch. Füge die Seite deshalb über «Teilen → Zum Home-Bildschirm» hinzu und öffne sie immer über dieses Icon.
+- **iPhone und iPad:** Safari löscht den Stand nach etwa einer Woche ohne Besuch. Füge die Seite deshalb gleich zu Beginn über «Teilen → Zum Home-Bildschirm» hinzu und öffne sie nur noch über dieses Symbol; der Trainer erinnert dich beim ersten Öffnen daran. Die App auf dem Home-Bildschirm hat einen eigenen Speicher: Was du vorher in Safari geübt hast, nimmst du mit «Lernstand sichern» und «Lernstand laden» mit.
+
+Der Trainer bittet den Browser ausserdem, den Lernstand nicht von sich aus zu löschen, und schlägt dir ab 20 angefangenen Karten alle zwei Wochen nach einer Runde eine Sicherheitskopie vor. Ein Tipp auf «Später» verschiebt das um eine Woche.
 
 ### Gerät wechseln oder sichern
 
@@ -109,5 +109,5 @@ Unter **«Lernende»** kann jede Person ein eigenes Profil mit eigenem Fortschri
 
 ## Datenschutz
 
-- Lernstand und Antworten bleiben auf deinem Gerät. Es gibt kein Tracking und keine Analyse.
+- Lernstand und Antworten bleiben auf deinem Gerät. Es gibt kein Tracking und keine Analyse. Auch ob ein Hinweis schon gezeigt wurde und wann du zuletzt gesichert hast, merkt sich nur dein Browser.
 - Die Schriften werden von Google Fonts geladen. Dabei sieht Google deine IP-Adresse. Ohne Internet verwendet die Seite einfach die Systemschrift.
