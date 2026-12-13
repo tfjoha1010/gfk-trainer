@@ -135,9 +135,9 @@ h1 { font-size: clamp(30px, 7vw, 46px); line-height: 1.05; margin: 28px 0 10px; 
 .empty p { margin: 0 0 10px; }
 .btn { font: inherit; font-size: 15px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; }
 
-.seg { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 3px; margin-bottom: 8px; }
-.seg { flex-wrap: wrap; }
-.seg button { flex: 1 1 30%; font: inherit; font-size: 13px; line-height: 1.2; border: 0; background: transparent; color: var(--muted); padding: 8px 10px; border-radius: 9px; cursor: pointer; }
+.seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 3px; margin-bottom: 8px; }
+.seg button.breit { grid-column: 1 / -1; }
+.seg button { font: inherit; font-size: 13px; line-height: 1.2; border: 0; background: transparent; color: var(--muted); padding: 8px 10px; border-radius: 9px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
 .seg button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .seg button.seg-train { color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--ink); }
@@ -1684,22 +1684,22 @@ SCHWELLEN.forEach(x => x && [x.g, x.g2].filter(Boolean).forEach(g => (SCHWELLEN_
 
 const MODES = {
   neg: {
-    tab: "Gefühle unerfüllt", title: "Gefühle unterscheiden", ph: "Gefühl suchen, z. B. verärgert", unit: ["Gefühl", "Gefühle"], groups: NEG,
+    tab: "Gefühle unerfüllt", reihe: 2, title: "Gefühle unterscheiden", ph: "Gefühl suchen, z. B. verärgert", unit: ["Gefühl", "Gefühle"], groups: NEG,
     lead: "Gefühle, wenn sich Bedürfnisse nicht erfüllen – nach Thema gruppiert und innerhalb der Gruppe von leicht nach stark geordnet. Tippe auf ein Gefühl, um die Erklärung zu sehen.",
     keys: []
   },
   pos: {
-    tab: "Gefühle erfüllt", title: "Gefühle unterscheiden", ph: "Gefühl suchen, z. B. gelassen", unit: ["Gefühl", "Gefühle"], groups: POS,
+    tab: "Gefühle erfüllt", reihe: 1, title: "Gefühle unterscheiden", ph: "Gefühl suchen, z. B. gelassen", unit: ["Gefühl", "Gefühle"], groups: POS,
     lead: "Gefühle, wenn sich Bedürfnisse erfüllen – nach Thema gruppiert und, wo sinnvoll, von leicht nach stark geordnet. Viele haben ein Gegenstück auf der anderen Seite.",
     keys: []
   },
   needs: {
-    tab: "Bedürfnisse", title: "Bedürfnisse unterscheiden", ph: "Bedürfnis suchen, z. B. Anerkennung", unit: ["Bedürfnis", "Bedürfnisse"], groups: NEEDS,
+    tab: "Bedürfnisse", reihe: 3, breit: true, title: "Bedürfnisse unterscheiden", ph: "Bedürfnis suchen, z. B. Anerkennung", unit: ["Bedürfnis", "Bedürfnisse"], groups: NEEDS,
     lead: "96 Bedürfnisse in 17 Gruppen und fünf Bereichen. Tippe auf ein Bedürfnis, um die Erklärung und nahe Verwandte zu sehen.",
     keys: []
   },
   umschreiben: {
-    tab: "Umschreiben", title: "Bedürfnisse umschreiben", ph: "Bedürfnis oder Stichwort suchen", unit: ["Bedürfnis", "Bedürfnisse"], groups: NEEDS, questions: true,
+    tab: "Umschreiben", reihe: 4, breit: true, title: "Bedürfnisse umschreiben", ph: "Bedürfnis oder Stichwort suchen", unit: ["Bedürfnis", "Bedürfnisse"], groups: NEEDS, questions: true,
     lead: "Statt das abstrakte Wort zu nennen, fragst du nach etwas Fassbarem. Drei Umschreibungen pro Bedürfnis, als Vermutung formuliert.",
     keys: []
   },
@@ -3504,7 +3504,8 @@ function App() {
         onClick: () => { switchMode(M.trainer ? letzteListe.current : "trainer"); if (schmal()) setNavOffen(false); } },
         M.trainer ? "Zur Liste" : h(React.Fragment, null, h("span", { className: "seg-ico", "aria-hidden": "true" }, "▶"), " Trainer"))),
     navOffen && h("div", { className: "seg", id: "tabliste", role: "group", "aria-label": "Liste wählen" },
-    Object.entries(MODES).filter(([, v]) => !v.trainer).map(([k, v]) => h("button", { key: k, "aria-pressed": mode === k,
+    Object.entries(MODES).filter(([, v]) => !v.trainer).sort((a, b) => a[1].reihe - b[1].reihe)
+      .map(([k, v]) => h("button", { key: k, className: v.breit ? "breit" : null, "aria-pressed": mode === k,
       onClick: () => { switchMode(k); if (schmal()) setNavOffen(false); } }, v.tab))));
 
   if (M.trainer) return h("div", { className: "wrap" },
