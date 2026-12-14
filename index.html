@@ -2084,13 +2084,21 @@ const merkeHinweis = patch => {
 const ERINNERN_AB = 20, ERINNERN_TAGE = 14, SPAETER_TAGE = 7, TAG_MS = 864e5;
 // Den Browser bitten, den Lernstand nicht von sich aus zu löschen (etwa bei Platzmangel).
 // Einmal pro Besuch, nach einer fertigen Runde: Firefox fragt dabei unter Umständen nach.
+// Wird abgelehnt (in Firefox etwa mit «Nicht jetzt»), merkt sich die Seite das und fragt
+// frühestens nach PERSIST_PAUSE_TAGE wieder. Am Speichern ändert eine Ablehnung nichts.
+const PERSIST_PAUSE_TAGE = 30;
 let persistGefragt = false;
 function bitteUmDauerhaftenSpeicher() {
   if (persistGefragt) return;
   persistGefragt = true;
+  const nein = leseHinweise().persistNein;
+  if (nein && Date.now() - nein < PERSIST_PAUSE_TAGE * TAG_MS) return;
   try {
     const st = navigator.storage;
-    if (st && st.persist && st.persisted) st.persisted().then(p => p || st.persist()).catch(() => {});
+    if (st && st.persist && st.persisted) st.persisted().then(p => {
+      if (p) return;
+      return st.persist().then(ok => { if (!ok) merkeHinweis({ persistNein: Date.now() }); });
+    }).catch(() => {});
   } catch (e) {}
 }
 
@@ -2348,7 +2356,8 @@ function anleitungAbschnitte(mitClaude) {
       + "«Lernstand laden». Zusammengeführt wird Karte für Karte, der neuere Stand gewinnt. Beliebig oft, in beide Richtungen."],
     ["Erinnerung.", "Ab " + ERINNERN_AB + " angefangenen Karten schlägt der Trainer nach einer Runde alle " + ERINNERN_TAGE
       + " Tage eine Sicherung vor. «Später» verschiebt um " + SPAETER_TAGE + " Tage."],
-    ["Dauerhaft.", "Nach der ersten Runde bittet die Seite den Browser, den Lernstand nicht von sich aus zu löschen."],
+    ["Dauerhaft.", "Nach der ersten Runde bittet die Seite den Browser, den Lernstand nicht von sich aus zu löschen. "
+      + "Lehnst du ab, wird weiter gespeichert wie bisher; gefragt wird frühestens nach " + PERSIST_PAUSE_TAGE + " Tagen wieder."],
     ["Mehrere Personen.", "Unter «Lernende» hat jedes Profil seinen eigenen Stand. Eine Sicherungsdatei enthält nur das gewählte."],
     ["Neue Versionen", "der Seite behalten den Lernstand."]
   ];

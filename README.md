@@ -94,7 +94,7 @@ Damit er erhalten bleibt:
 - Wenn du Browserdaten oder Cookies löschst, ist auch der Lernstand weg.
 - **iPhone und iPad:** Safari löscht den Stand nach etwa einer Woche ohne Besuch. Füge die Seite deshalb gleich zu Beginn über «Teilen → Zum Home-Bildschirm» hinzu und öffne sie nur noch über dieses Symbol; der Trainer erinnert dich beim ersten Öffnen daran. Die App auf dem Home-Bildschirm hat einen eigenen Speicher: Was du vorher in Safari geübt hast, nimmst du mit «Lernstand sichern» und «Lernstand laden» mit.
 
-Der Trainer bittet den Browser ausserdem, den Lernstand nicht von sich aus zu löschen, und schlägt dir ab 20 angefangenen Karten alle zwei Wochen nach einer Runde eine Sicherheitskopie vor. Ein Tipp auf «Später» verschiebt das um eine Woche.
+Der Trainer bittet den Browser ausserdem, den Lernstand nicht von sich aus zu löschen (lehnst du ab, wird weiter gespeichert wie bisher; gefragt wird frühestens nach 30 Tagen wieder), und schlägt dir ab 20 angefangenen Karten alle zwei Wochen nach einer Runde eine Sicherheitskopie vor. Ein Tipp auf «Später» verschiebt das um eine Woche.
 
 ### Gerät wechseln oder sichern
 
